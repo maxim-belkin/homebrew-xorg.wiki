@@ -46,4 +46,10 @@ _<p align="right">This (quick) guide is for current and future <u>maintainers</u
         grep -Hc "depends_on.*linuxbrew/xorg" $file.rb | sed 's|:| |'
       done | sort -nk2 > ../TODO.order.txt
      ```
+     This alternative solution might produce incorrect results if dependencies are in conditional blocks, as in:
+     ```
+     unless OS.mac?
+         depends_on "linuxbrew/xorg/mesa"
+     end
+     ```
 1. Proceed with updating formulae!
