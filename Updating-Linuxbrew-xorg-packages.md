@@ -39,4 +39,11 @@ _<p align="right">This (quick) guide is for current and future <u>maintainers</u
         brew deps --include-build --include-test linuxbrew/xorg/$file | grep linuxbrew/xorg | wc -l
       done | sort -nk2 > ../TODO.order.txt
      ```
+     Alternative solution that does not use `brew deps`:
+     ```bash
+      for file in $(cut -d' ' -f1 ../TODO.txt);
+      do
+        grep -Hc "depends_on.*linuxbrew/xorg" $file.rb | sed 's|:| |'
+      done | sort -nk2 > ../TODO.order.txt
+     ```
 1. Proceed with updating formulae!
