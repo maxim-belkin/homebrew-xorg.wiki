@@ -16,7 +16,7 @@ _<p align="right">This (quick) guide is for current and future <u>maintainers</u
       for file in *.rb
       do 
         echo Processing $file
-        brew livecheck -n ${file%.rb} 2>/dev/null 1>>../TODO.txt
+        brew livecheck -n linuxbrew/xorg/${file%.rb} 2>/dev/null 1>>../TODO.txt
       done
       ```
     This will create a file `TODO.txt` with the output of `brew livecheck` that looks like this:
@@ -36,7 +36,7 @@ _<p align="right">This (quick) guide is for current and future <u>maintainers</u
       for file in $(cut -d' ' -f1 ../TODO.txt);
       do
         echo -n "$file "
-        brew deps --include-build --include-test $file | grep linuxbrew/xorg | wc -l
+        brew deps --include-build --include-test linuxbrew/xorg/$file | grep linuxbrew/xorg | wc -l
       done | sort -nk2 > ../TODO.order.txt
      ```
 1. Proceed with updating formulae!
