@@ -19,6 +19,14 @@ _<p align="right">This (quick) guide is for current and future <u>maintainers</u
         brew livecheck -n ${file%.rb} 2>/dev/null 1>>../TODO.txt
       done
       ```
+    This will create a file `TODO.txt` with the output of `brew livecheck` that looks like this:
+      ```
+      encodings (guessed) : 1.0.4 ==> 1.0.5
+      libdrm (guessed) : 2.4.97 ==> 2.4.98
+      libevdev (guessed) : 1.6.0 ==> 1.7.0
+      libfs (guessed) : 1.0.7 ==> 1.0.8
+      libglvnd (guessed) : 1.1.0 ==> 1.1.1
+      ```
 1. Create a new "Update packages" [issue](https://github.com/Linuxbrew/homebrew-xorg/issues/new) in this repository documenting the packages that have to be updated. You may use the following code snippet to generate a list with check-boxes:
       ```bash
       sed 's|^| - [ ] |; s| (guessed) :||;' ../TODO.txt > ../TODO.issue.txt
