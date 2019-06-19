@@ -35,7 +35,8 @@ _<p align="right">This (quick) guide is for current and future <u>maintainers</u
       ```bash
       for file in $(cut -d' ' -f1 ../TODO.txt);
       do
-        grep -Hc "depends_on.*linuxbrew/xorg/" $file.rb
-      done | sed 's|:| |' | sort -nk2 > ../TODO.order.txt
+        echo -n "$file "
+        brew deps --include-build --include-test $file | grep linuxbrew/xorg | wc -l
+      done | sort -nk2 > ../TODO.order.txt
      ```
 1. Proceed with updating formulae!
